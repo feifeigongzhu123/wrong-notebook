@@ -8,10 +8,13 @@ export default function ServiceWorkerRegister() {
     if (window.location.protocol !== "https:" && window.location.hostname !== "localhost") {
       return;
     }
+    const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
     const timer = setTimeout(() => {
-      navigator.serviceWorker.register("/sw.js").catch(() => {
-        // Service Worker 注册失败不影响正常使用
-      });
+      navigator.serviceWorker
+        .register(`${basePath}/sw.js`, { scope: `${basePath}/` })
+        .catch(() => {
+          // Service Worker 注册失败不影响正常使用
+        });
     }, 1200);
     return () => clearTimeout(timer);
   }, []);

@@ -6,6 +6,12 @@
 
 > 产品思路参考了 [margrop/wrong-notebook](https://github.com/margrop/wrong-notebook)（MIT），代码为独立实现。
 
+## 线上地址
+
+- 手机 / Pad：<https://feifeigongzhu123.github.io/wrong-notebook/>
+- 仓库：<https://github.com/feifeigongzhu123/wrong-notebook>
+- 源码在 `main`，静态构建在 `gh-pages`，GitHub Pages 从 `gh-pages` 发布。
+
 ## 功能
 
 - **拍照整理**：相机 / 相册最多 4 张，裁剪压缩；AI 把照片还原成干净的印刷体题干，自动忽略手写答案、红笔批改和做题痕迹。
@@ -48,7 +54,19 @@ npm run build    # 生成纯静态站点到 out/
 npm run preview  # 本地预览 out/
 ```
 
-`out/` 可以部署到任意静态托管（Cloudflare Pages、Netlify、GitHub Pages、对象存储等），不需要 Node 运行环境。部署后用手机打开得到的 HTTPS 地址并添加到主屏幕。
+GitHub Pages 项目站点在子路径 `/wrong-notebook/` 下，构建时要设置 `basePath`：
+
+```bash
+# Windows cmd
+set "NEXT_PUBLIC_BASE_PATH=/wrong-notebook" && npm run build
+
+# macOS / Linux
+NEXT_PUBLIC_BASE_PATH=/wrong-notebook npm run build
+```
+
+把 `out/` 内容推到 `gh-pages` 分支即可；`main` 只放源码。部署后用手机打开 HTTPS 地址并添加到主屏幕。
+
+`out/` 也可以部署到任意静态托管；根域名部署时不要设置 `NEXT_PUBLIC_BASE_PATH`。
 
 ## 数据与备份
 

@@ -1,4 +1,4 @@
-const CACHE = "cuotiben-v2";
+const CACHE = "cuotiben-v3";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -34,7 +34,11 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(async () => {
           const cached = await caches.match(request);
-          return cached || (await caches.match("/")) || Response.error();
+          return (
+            cached ||
+            (await caches.match(self.registration.scope)) ||
+            Response.error()
+          );
         }),
     );
     return;
