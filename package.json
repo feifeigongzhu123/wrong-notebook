@@ -2,6 +2,12 @@
   "name": "cuotiben",
   "version": "0.2.0",
   "private": true,
+  "author": "安得半日闲",
+  "homepage": "https://feifeigongzhu123.github.io/wrong-notebook/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/feifeigongzhu123/wrong-notebook.git"
+  },
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",

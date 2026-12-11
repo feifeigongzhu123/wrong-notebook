@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Loader2, Printer } from "lucide-react";
 import clsx from "clsx";
 import MarkdownMath from "@/components/MarkdownMath";
+import { APP_AUTHOR, APP_VERSION } from "@/lib/app-info";
 import { formatDateFull } from "@/lib/format";
 import {
   getQuestionById,
@@ -269,6 +270,12 @@ function PrintInner() {
             ) : null}
           </>
         )}
+
+        {total > 0 ? (
+          <p className="mt-8 border-t border-line pt-3 text-center text-[8pt] text-muted">
+            错题本 v{APP_VERSION} · {APP_AUTHOR}
+          </p>
+        ) : null}
       </div>
     </div>
   );

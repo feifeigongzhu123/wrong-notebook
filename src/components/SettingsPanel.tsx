@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import clsx from "clsx";
+import { APP_AUTHOR, APP_REPO, APP_VERSION } from "@/lib/app-info";
 import type { AIMeta } from "@/lib/ai";
 import {
   aiMeta,
@@ -550,11 +551,42 @@ export default function SettingsPanel({
         </div>
       </section>
 
-      <section className="pb-3 pt-1 text-center">
-        <p className="text-[10.5px] text-muted">
-          错题本 v0.2 · 纯本地 · 数据不经过任何服务器
-        </p>
+      <section className="card p-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-[13px] font-semibold text-ink">关于</p>
+            <p className="mt-0.5 text-[10.5px] text-muted">
+              错题本 v{APP_VERSION}
+            </p>
+          </div>
+          <span className="rounded-full bg-paper-deep px-2 py-1 text-[10px] text-muted">
+            本地优先
+          </span>
+        </div>
+        <div className="mt-3 space-y-1.5 text-[11.5px] text-ink-soft">
+          <p>
+            作者：<span className="font-medium">{APP_AUTHOR}</span>
+          </p>
+          <p>
+            GitHub：
+            <a
+              href={APP_REPO}
+              target="_blank"
+              rel="noreferrer"
+              className="text-jade underline underline-offset-2"
+            >
+              feifeigongzhu123/wrong-notebook
+            </a>
+          </p>
+          <p className="leading-relaxed text-muted">
+            题目、图片和复习记录都保存在当前设备，不经过服务器；换设备请用导出/导入备份。
+          </p>
+        </div>
       </section>
+
+      <p className="pb-3 pt-1 text-center text-[10px] text-muted">
+        错题本 v{APP_VERSION} · {APP_AUTHOR}
+      </p>
 
       <Sheet
         open={pendingImport !== null}

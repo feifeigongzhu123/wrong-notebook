@@ -1,5 +1,7 @@
 # 错题本（纯本地 PWA）
 
+**版本 v0.2.0 · 作者：安得半日闲**
+
 手机 / Pad 上使用的 AI 错题本：拍照整理错题、AI 解析、自动归类学科、按艾宾浩斯复习、A4 打印。
 
 **没有服务器，也不依赖电脑。** 所有题目、图片和复习记录都保存在当前设备的浏览器（IndexedDB）里；AI 请求从设备直接发给 DeepSeek。
@@ -74,6 +76,13 @@ NEXT_PUBLIC_BASE_PATH=/wrong-notebook npm run build
 - 换设备：旧设备「导出备份」→ 把 JSON 发到新设备 →「导入备份」（会覆盖当前数据）。
 - 清理浏览器数据、卸载 PWA 或系统回收存储可能丢失数据，建议定期导出备份。
 - 导出文件不包含 API Key。
+
+## 作者与版权
+
+- 作者：安得半日闲
+- 版本：v0.2.0（2026-12-11）
+- 仓库：<https://github.com/feifeigongzhu123/wrong-notebook>
+- 版权：Copyright © 2026 安得半日闲，保留所有权利。本仓库未附开源许可证，详见 [COPYRIGHT.md](COPYRIGHT.md)。
 
 ## 已知限制
 
